@@ -76,7 +76,7 @@ Steps (same session):
 3. Fetch the latest DevOpt release source into a temp dir (not inside this repo):
    Unix / Git Bash / WSL:
      TAG=$(curl -fsSL https://api.github.com/repos/udithsandaruwan2/devopt-framework/releases/latest | sed -n 's/.*"tag_name": "\([^"]*\)".*/\1/p' | head -1)
-     [ -n "$TAG" ] || TAG=v1.4.1
+     [ -n "$TAG" ] || TAG=v1.5.0
      curl -fsSL "https://github.com/udithsandaruwan2/devopt-framework/archive/refs/tags/${TAG}.tar.gz" | tar -xz -C /tmp
      SRC="/tmp/devopt-framework-${TAG#v}"
    If the archive folder name differs, locate it under /tmp and set SRC.
@@ -85,7 +85,8 @@ Steps (same session):
      scripts/  .agents/skills/  .agents/profiles/  .agents/packs/  .agents/recipes/  .agents/templates/  docs/
    Add any NEW top-level framework files named in the changelog (e.g. .graphifyignore, .githooks/pre-commit).
 6. Merge AGENTS.md: take new sections from $SRC/AGENTS.md but restore our §11 Project invariants and any project-specific bullets we already had.
-7. Union-merge .gitignore (keep ours + new entries like graphify-out/).
+7. Copy $SRC/.githooks/pre-commit into .githooks/ (doctor.sh requires it).
+   Union-merge .gitignore (keep ours + new entries like graphify-out/).
 8. If scripts/graphify-setup.sh exists: chmod +x scripts/*.sh && ./scripts/graphify-setup.sh .
 9. Run ./scripts/sync-adapters.sh --force (or without --force if the script requires confirmation — prefer non-destructive flags the script documents).
 10. Run ./scripts/doctor.sh and ./scripts/token-audit.sh. Fix only framework wiring failures, not product bugs.
@@ -109,7 +110,7 @@ Ask at most 3 questions only if a conflict is blocking (e.g. heavily customized 
         <p class="hint" style="margin-top:0">Clean git state in your product repo first.</p>
         <div class="row">
           <pre id="cmd-manual"># 1) Download a release (example: latest tag)
-TAG=v1.4.1
+TAG=v1.5.0
 curl -fsSL "https://github.com/udithsandaruwan2/devopt-framework/archive/refs/tags/${TAG}.tar.gz" \
   | tar -xz -C /tmp
 SRC="/tmp/devopt-framework-${TAG#v}"
@@ -125,6 +126,9 @@ cp -a "$SRC/docs/." ./docs/
 # new files from the changelog, e.g.:
 cp -n "$SRC/.graphifyignore" . 2>/dev/null || true
 cp "$SRC/scripts/graphify-setup.sh" ./scripts/
+mkdir -p .githooks && cp "$SRC/.githooks/pre-commit" ./.githooks/
+# If project/STATE.md says project: "DevOpt", an old install copied this repo's
+# approvals into yours. Reset it from .agents/templates/state.md
 
 # 3) Merge AGENTS.md carefully (keep your §11). Union-merge .gitignore
 #    (add graphify-out/ if missing). Update FRAMEWORK_VERSION in framework.conf
