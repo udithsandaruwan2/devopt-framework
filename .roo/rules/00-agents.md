@@ -41,6 +41,7 @@ Operating manual for AI agents. Read this file fully, once per session. Do not p
 - **Stop and ask** when two sources of truth conflict. Max 3 questions, each with a default.
 - **Handoff at ~60%** to `project/handoffs/` and start a fresh session.
 - **After code edits:** `graphify update .` (AST, free). Setup: `./scripts/graphify-setup.sh`.
+- **Optional token tools:** `./scripts/tools-setup.sh status`; install only when the human asks.
 
 ## 4. Work order for non-trivial work
 
@@ -48,7 +49,7 @@ Every M/L task: **Goal · Track (frontend\|backend\|framework) · Context · Con
 
 ## 5. Build loop
 
-`spec → failing check → smallest implementation → targeted verify → full verify → self-review → graphify update . → commit`
+`spec → failing check → smallest implementation → targeted verify → full verify → self-review → graphify update . → commit → merge to dev when the feature is done`
 
 Done: acceptance met · tests pass · lint/typecheck pass · docs updated · no secrets · diff reviewable in one sitting. Stop after 2 failed attempts and re-read the error. Stop after 3 and ask.
 
@@ -58,7 +59,13 @@ Read `GIT_MODEL` in `framework.conf`. Products default to **promotion tracks**:
 
 `feat/<track>/<slug>` → `dev/<track>` → (human: "go to production") `prod/<track>` → (phase) `main`
 
-Tracks: `frontend` and `backend`. Feature branches may have many commits. Test on `dev/*` locally. **Never** promote to `prod/*` or `main` unless the human asks. Use `./scripts/promote.sh` (dry-run default). Framework source (no `apps/`): `feat/<slug>` off `main`. Conventional Commits. Never `git add .`. Never force-push, rebase, or merge a shared branch without approval. One worktree per agent.
+Tracks: `frontend` and `backend`. Do this without being asked:
+
+1. Start on `feat/<track>/<slug>` from `dev/<track>`; commit after each green step.
+2. Feature done and checks pass: `./scripts/promote.sh <track> dev --apply`.
+3. Only when the human says "go to production" / "set to production": `./scripts/promote.sh <track> prod --apply` (`dev` → `prod` → `main`).
+
+**Never** touch `prod/*` or `main` otherwise. Push only when asked. Framework source (no `apps/`): `feat/<slug>` off `main`. Conventional Commits. Never `git add .`. Never force-push or rebase a shared branch without approval. One worktree per agent.
 
 ## 7. Code standards
 

@@ -40,7 +40,7 @@ Promotion-track products: production is `prod/frontend` and/or `prod/backend`, n
 ./scripts/promote.sh backend prod
 ```
 
-`--apply` only after the human says "go to production". End of phase: `./scripts/promote.sh phase`.
+`--apply` only after the human says "go to production"; it merges `dev` → `prod` → `main`. After a hotfix: `./scripts/promote.sh phase`.
 
 ### 2. Choose the version
 

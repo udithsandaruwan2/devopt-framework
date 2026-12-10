@@ -70,12 +70,12 @@ Then fill the `description` with concrete triggers ("Use when importing invoices
 
 ### Why four long-lived branches instead of trunk-based?
 
-Frontend (Netlify) and backend (API host) ship on different cadences. A feature is developed on `feat/<track>/<slug>`, merged to `dev/<track>`, tested locally, and promoted to `prod/<track>` only when a human says "go to production". After a phase, both prod tracks merge to `main`. Set `GIT_MODEL=trunk` if you have a single deployable.
+Frontend (Netlify) and backend (API host) ship on different cadences. A feature is developed on `feat/<track>/<slug>`, merged to `dev/<track>` once checks pass, tested locally, and promoted to `prod/<track>` and `main` only when a human says "go to production". Set `GIT_MODEL=trunk` if you have a single deployable.
 
 ```bash
 ./scripts/promote.sh frontend prod          # dry-run
 ./scripts/promote.sh frontend prod --apply  # after the words
-./scripts/promote.sh phase --apply          # both prod → main
+./scripts/promote.sh phase --apply          # re-sync both prod → main
 ```
 
 ### Does this work with multiple agents at once?

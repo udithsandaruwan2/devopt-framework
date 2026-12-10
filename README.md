@@ -49,7 +49,7 @@ Default stack unless I override: React + Vite + Netlify frontend, Django + DRF b
 ```
 
 [![CI](https://github.com/udithsandaruwan2/devopt-framework/actions/workflows/framework-check.yml/badge.svg)](https://github.com/udithsandaruwan2/devopt-framework/actions/workflows/framework-check.yml)
-![version](https://img.shields.io/badge/version-1.3.0-0ea5e9)
+![version](https://img.shields.io/badge/version-1.4.1-0ea5e9)
 ![AGENTS.md](https://img.shields.io/badge/AGENTS.md-119%20lines-8b5cf6)
 ![baseline](https://img.shields.io/badge/session%20baseline-%E2%89%A4%203.5k%20tokens-22c55e)
 [![license](https://img.shields.io/badge/license-MIT-111827)](LICENSE)
@@ -84,16 +84,16 @@ flowchart LR
   B["feat/backend/…"] --> DB["dev/backend"]
   DF -->|"go to production"| PF["prod/frontend<br/>Netlify"]
   DB -->|"go to production"| PB["prod/backend<br/>API host"]
-  PF --> M["main<br/>phase archive"]
+  PF --> M["main<br/>follows production"]
   PB --> M
 ```
 
 1. Many commits on `feat/<track>/<slug>`.
-2. Feature end → merge to `dev/<track>` → test locally.
-3. You say **go to production** → `./scripts/promote.sh <track> prod --apply`.
-4. After a phase → `./scripts/promote.sh phase --apply` (both prod tracks → `main`).
+2. Feature done and checks pass → the agent runs `./scripts/promote.sh <track> dev --apply`.
+3. You say **go to production** → `./scripts/promote.sh <track> prod --apply` (`dev` → `prod` → `main`).
+4. After a hotfix → `./scripts/promote.sh phase --apply` re-syncs both prod tracks into `main`.
 
-`promote.sh` dry-runs unless you pass `--apply`. Agents are not allowed to skip that.
+`promote.sh` dry-runs unless you pass `--apply`. Agents apply to production only when you say so.
 
 ---
 
@@ -214,7 +214,7 @@ make sync                            # regenerate IDE adapters
 3. **Gates before code.** Documents are cheaper than rewrites.
 4. **Small diffs.** One task, one track, one reviewable change.
 5. **Measure context.** Budgets and audits, not vibes.
-6. **Humans own production.** Agents propose and implement; they do not promote.
+6. **Humans own production.** Agents merge finished work to `dev`; production waits for your word.
 
 Research notes: [docs/13-research-notes.md](docs/13-research-notes.md). Human guide: [docs/00-start-here.md](docs/00-start-here.md).
 

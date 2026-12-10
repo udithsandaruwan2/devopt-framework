@@ -76,17 +76,23 @@ Never `git add .`. Conventional Commits, summary ≤72 chars. Checks green first
 
 ### 6. End of feature → development track
 
-Open a PR **into** `dev/frontend` or `dev/backend`, not `main`. Human reviews. Merge (keep feature commits). Test locally on the dev track. Delete the feature branch after merge.
+When acceptance is met and checks are green, merge without being asked:
 
-### 7. Promote (human-gated)
+```bash
+./scripts/promote.sh frontend dev           # dry-run
+./scripts/promote.sh frontend dev --apply   # keeps the feature commits
+```
+
+Open a PR instead if the human asks for review or `dev/*` is protected.
+
+### 7. Production (human-gated)
 
 ```bash
 ./scripts/promote.sh frontend prod          # dry-run
-./scripts/promote.sh frontend prod --apply  # only if human said "go to production"
-./scripts/promote.sh phase --apply          # both prod tracks → main, end of phase
+./scripts/promote.sh frontend prod --apply  # dev → prod → main
 ```
 
-Default is dry-run. **Never** `--apply` to prod or phase unless the human asked. Do not push unless asked (`--push`).
+**Never** `--apply` to prod or phase unless the human said "go to production" or "set to production". Do not push unless asked (`--push`). `phase --apply` re-syncs both prod tracks into `main`.
 
 ### 8. Conflicts
 
@@ -120,10 +126,10 @@ Branch from `prod/<track>`, smallest fix + regression test, PR back into that pr
 | status/diff/log | allowed |
 | feature branch / worktree | allowed |
 | commit on feature branch | allowed when checks pass |
-| PR into `dev/<track>` | when asked |
+| merge into `dev/<track>` | allowed when checks pass |
 | `promote.sh` dry-run | allowed |
 | `promote.sh --apply` to prod/main | human said so |
-| merge/tag/force-push shared | human only |
+| tag/rebase/force-push shared | human only |
 
 ## Guardrails
 
