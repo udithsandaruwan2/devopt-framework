@@ -50,11 +50,19 @@
       </article>
       <article class="card why">
         <h3>Human production</h3>
-        <p>Promotion tracks keep <code>dev/*</code> and <code>prod/*</code> apart. <code>promote.sh</code> is dry-run until you say go. Agents do not merge to production.</p>
+        <p>Promotion tracks keep <code>dev/*</code> and <code>prod/*</code> apart. Agents merge finished work into <code>dev/*</code> on their own. Say “go to production” and <code>promote.sh</code> takes it to <code>prod/*</code> and <code>main</code>.</p>
       </article>
       <article class="card">
         <h3>Token budget</h3>
-        <p><code>AGENTS.md</code> stays under 140 lines. Session baseline is 2,234 tokens, capped at 3,500. Skills load only when their trigger matches.</p>
+        <p><code>AGENTS.md</code> stays under 140 lines. Session baseline is 2,415 tokens, capped at 3,500. Skills load only when their trigger matches.</p>
+      </article>
+      <article class="card">
+        <h3>Shared skills</h3>
+        <p>One set of skills in <code>.agents/skills/</code> serves your coding agents. A commit hook regenerates the copies for tools that need their own format.</p>
+      </article>
+      <article class="card">
+        <h3>Optional token tools</h3>
+        <p>Graphify is built in. rtk, Serena and Headroom are opt-in: <code>./scripts/tools-setup.sh</code> only previews until you add <code>--apply</code>.</p>
       </article>
     </section>
 
