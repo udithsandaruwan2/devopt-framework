@@ -3,7 +3,7 @@
 
 All notable changes to the framework are documented here. Format follows [Keep a Changelog](https://keepachangelog.com), versioning follows [SemVer](https://semver.org).
 
-## [Unreleased]
+## [1.5.0] — 2026-12-11
 
 ### Added
 
@@ -19,6 +19,8 @@ All notable changes to the framework are documented here. Format follows [Keep a
 - Graphify hooks force a rebuild after files are deleted; `graphify-setup.sh --upgrade` updates the CLI.
 
 ### Fixed
+
+- The manual upgrade steps and upgrade prompt copy `.githooks/pre-commit`, which `doctor.sh` now requires.
 
 - `bootstrap.sh` no longer copies the framework's own `project/` (state, gate approvals, brief, ADRs) or portal deploy workflow into new projects. `project/` is seeded blank, and existing files are kept, including with `--force`.
 - `promote.sh` stops and aborts on a failed merge instead of reporting success.

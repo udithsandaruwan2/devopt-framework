@@ -3,7 +3,7 @@ project: "DevOpt"
 phase: 7-operate
 phase_name: "Operate"
 status: stable
-updated: "2026-11-10"
+updated: "2026-12-11"
 owner: "human"
 gates:
   G0: approved 2026-10-30 by human
@@ -11,9 +11,9 @@ gates:
   G2: approved 2026-10-30 by human
   G3: approved 2026-10-30 by human
   G4: approved 2026-10-30 by human
-  G5: approved 2026-11-10 by human (PR #8, #9 merged)
-  G6: approved 2026-11-10 by human (tags v1.4.0, v1.4.1)
-next_action: "Confirm portal Update page live; gather upgrade-prompt + Graphify token feedback."
+  G5: approved 2026-12-11 by human (PR #10 merged)
+  G6: approved 2026-12-11 by human (tag v1.5.0)
+next_action: "Gather v1.5.0 feedback: automatic dev merge, token tool savings, upgrades from 1.4.1."
 ---
 
 # Project state
@@ -22,7 +22,7 @@ next_action: "Confirm portal Update page live; gather upgrade-prompt + Graphify 
 
 ## Current focus
 
-v1.4.1 shipped: portal Update page + upgrade agent prompt. Graphify from v1.4.0. Collect feedback.
+v1.5.0: automatic git flow, opt-in token tools, clean bootstrap. Collect feedback.
 
 ## Gate log
 
@@ -33,8 +33,8 @@ v1.4.1 shipped: portal Update page + upgrade agent prompt. Graphify from v1.4.0.
 | G2 Product | approved | 2026-10-30 | human | PRD + catalog |
 | G3 Architecture | approved | 2026-10-30 | human | ADRs 0001–0004 |
 | G4 Plan / build | approved | 2026-10-30 | human | plan executed |
-| G5 Merge | approved | 2026-11-10 | human | PR #8, #9 on `main` |
-| G6 Release | approved | 2026-11-10 | human | tags `v1.4.0`, `v1.4.1` |
+| G5 Merge | approved | 2026-12-11 | human | PR #10 on `main` |
+| G6 Release | approved | 2026-12-11 | human | tag `v1.5.0` |
 
 ## Blockers
 
@@ -48,6 +48,8 @@ v1.4.1 shipped: portal Update page + upgrade agent prompt. Graphify from v1.4.0.
 | 2026-10-30 | Django default; Nest/FastAPI opt-in | `04-adr/0002-stack-profiles.md` |
 | 2026-10-30 | Context packs as the load allowlist | `04-adr/0003-context-packs.md` |
 | 2026-11-10 | Graphify for code-map token reduction | `04-adr/0004-graphify-knowledge-graph.md` |
+| 2026-12-11 | Automatic dev merge, one-command production | `04-adr/0005-automatic-dev-merge.md` |
+| 2026-12-11 | Third-party token tools are opt-in | `04-adr/0006-optional-token-tools.md` |
 
 ## Next action
 
