@@ -47,6 +47,10 @@ scripts/lib.sh
 scripts/prompt-lint.sh
 scripts/promote.sh
 scripts/context-pack.sh
+scripts/tools-setup.sh
+scripts/self-test.sh
+.agents/templates/state.md
+.githooks/pre-commit
 scripts/apply-profile.sh
 .githooks/commit-msg
 .graphifyignore

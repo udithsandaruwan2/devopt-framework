@@ -48,3 +48,4 @@ profile:
 test:
 	./scripts/doctor.sh
 	./scripts/token-audit.sh --strict
+	./scripts/self-test.sh

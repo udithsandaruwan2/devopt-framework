@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Install and wire Graphify (official CLI) into a DevOpt project.
-# Usage: ./scripts/graphify-setup.sh [target-dir] [--skip-build] [--skip-hooks] [--skip-agents]
+# Usage: ./scripts/graphify-setup.sh [target-dir] [--skip-build] [--skip-hooks] [--skip-agents] [--upgrade]
 #
 # Official flow (see https://docs.graphify.com):
 #   uv tool install graphifyy
@@ -19,12 +19,14 @@ TARGET="$ROOT"
 SKIP_BUILD=0
 SKIP_HOOKS=0
 SKIP_AGENTS=0
+UPGRADE=0
 
 for arg in "$@"; do
   case "$arg" in
     --skip-build)  SKIP_BUILD=1 ;;
     --skip-hooks)  SKIP_HOOKS=1 ;;
     --skip-agents) SKIP_AGENTS=1 ;;
+    --upgrade)     UPGRADE=1 ;;
     -h|--help)
       sed -n '2,14p' "$0"
       exit 0
@@ -123,6 +125,10 @@ _GD=$(git rev-parse --git-dir 2>/dev/null) || exit 0
 [ -f "$_GD/MERGE_HEAD" ] && exit 0
 _LOG="${XDG_CACHE_HOME:-$HOME/.cache}/graphify-rebuild.log"
 mkdir -p "$(dirname "$_LOG")" 2>/dev/null || true
+# Deleted code shrinks the graph; graphify keeps the old one unless forced.
+if git diff --name-only --diff-filter=D 'HEAD@{1}' HEAD 2>/dev/null | grep -q .; then
+  export GRAPHIFY_FORCE=1
+fi
 ( graphify update . >>"$_LOG" 2>&1 ) &
 exit 0
 EOF
@@ -161,6 +167,15 @@ say "DevOpt — Graphify setup"
 say "Target: $TARGET"
 
 ensure_cli || exit 1
+if [ "$UPGRADE" = "1" ]; then
+  if command -v uv >/dev/null 2>&1 && uv tool upgrade graphifyy; then
+    ok "graphify upgraded"
+  elif command -v pipx >/dev/null 2>&1 && pipx upgrade graphifyy; then
+    ok "graphify upgraded"
+  else
+    warn "could not upgrade graphify; run: uv tool upgrade graphifyy"
+  fi
+fi
 write_ignore
 
 if [ "$SKIP_AGENTS" != "1" ]; then
