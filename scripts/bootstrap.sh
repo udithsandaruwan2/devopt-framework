@@ -104,10 +104,38 @@ else
     --exclude='./.junie' \
     --exclude='./.aider.conf.yml' \
     --exclude='./.github/copilot-instructions.md' \
+    --exclude='./.github/workflows/pages.yml' \
+    --exclude='./project' \
     --exclude='./site' \
     --exclude='./DEVOPT_GUIDANCE.md' \
     --exclude='./DEVOPT_SETUP_GUIDE.md' \
     -cf - . | tar -C "$TARGET" -xf -
+
+  # project/ holds the source repo's own history and gate approvals, so it is
+  # never copied. Seed blank files instead, keeping any the target already has.
+  seed() {
+    local src="$ROOT/$1" dest="$TARGET/project/$2"
+    [ -e "$dest" ] && return 0
+    mkdir -p "$(dirname "$dest")"
+    cp "$src" "$dest" || die "could not seed project/$2"
+  }
+  seed "$TEMPLATES_DIR/state.md"           STATE.md
+  seed "$TEMPLATES_DIR/project-brief.md"   00-brief.md
+  seed "$TEMPLATES_DIR/discovery.md"       01-discovery.md
+  seed "$TEMPLATES_DIR/prd.md"             02-prd.md
+  seed "$TEMPLATES_DIR/product-catalog.md" 02-product-catalog.md
+  seed "$TEMPLATES_DIR/architecture.md"    03-architecture.md
+  seed "$TEMPLATES_DIR/dev-plan.md"        05-plan.md
+  seed "$TEMPLATES_DIR/runbook.md"         07-runbook.md
+  for f in README.md 05-plan/tasks/README.md 06-specs/README.md 08-metrics.md \
+           handoffs/README.md rules/README.md; do
+    seed "project/$f" "$f"
+  done
+  if [ ! -e "$TARGET/project/04-adr/README.md" ]; then
+    mkdir -p "$TARGET/project/04-adr"
+    # Drop the source repo's ADR index rows.
+    grep -Ev '^\| [0-9]{4} \|' "$ROOT/project/04-adr/README.md" > "$TARGET/project/04-adr/README.md"
+  fi
 fi
 
 # ---------------------------------------------------------------- personalize

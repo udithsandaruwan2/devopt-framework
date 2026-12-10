@@ -13,5 +13,9 @@ _GD=$(git rev-parse --git-dir 2>/dev/null) || exit 0
 [ -f "$_GD/MERGE_HEAD" ] && exit 0
 _LOG="${XDG_CACHE_HOME:-$HOME/.cache}/graphify-rebuild.log"
 mkdir -p "$(dirname "$_LOG")" 2>/dev/null || true
+# Deleted code shrinks the graph; graphify keeps the old one unless forced.
+if git diff --name-only --diff-filter=D 'HEAD@{1}' HEAD 2>/dev/null | grep -q .; then
+  export GRAPHIFY_FORCE=1
+fi
 ( graphify update . >>"$_LOG" 2>&1 ) &
 exit 0

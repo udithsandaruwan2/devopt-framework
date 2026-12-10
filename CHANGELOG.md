@@ -3,6 +3,26 @@
 
 All notable changes to the framework are documented here. Format follows [Keep a Changelog](https://keepachangelog.com), versioning follows [SemVer](https://semver.org).
 
+## [Unreleased]
+
+### Added
+
+- `scripts/tools-setup.sh`: opt-in, dry-run-first install for rtk, Serena, and Headroom (`docs/14-token-tools.md`).
+- `.githooks/pre-commit` regenerates and stages agent adapters when rules or skills change.
+- `scripts/self-test.sh` covers bootstrap, the git flow, the sync hook, and tool setup; CI runs it.
+- The upgrade prompt detects projects that inherited the framework's approvals.
+
+### Changed
+
+- `promote.sh <track> dev --apply` merges the current feature branch into `dev/<track>`; agents run it when checks pass.
+- `promote.sh <track> prod --apply` now merges `dev` → `prod` → `main`.
+- Graphify hooks force a rebuild after files are deleted; `graphify-setup.sh --upgrade` updates the CLI.
+
+### Fixed
+
+- `bootstrap.sh` no longer copies the framework's own `project/` (state, gate approvals, brief, ADRs) or portal deploy workflow into new projects. `project/` is seeded blank, and existing files are kept, including with `--force`.
+- `promote.sh` stops and aborts on a failed merge instead of reporting success.
+
 ## [1.4.1] — 2026-11-10
 
 ### Added

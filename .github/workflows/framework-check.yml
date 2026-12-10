@@ -28,3 +28,7 @@ jobs:
 
       - name: Token budgets
         run: ./scripts/token-audit.sh --strict
+
+      - name: Self-test (bootstrap, git flow, hooks)
+        if: github.repository == 'udithsandaruwan2/devopt-framework'
+        run: ./scripts/self-test.sh

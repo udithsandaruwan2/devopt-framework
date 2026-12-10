@@ -33,7 +33,7 @@
     <div class="arch">
       <div class="layer">
         <span class="chip sq">Tier 0</span>
-        <span class="chip">AGENTS.md · 2,234 token baseline with skill names</span>
+        <span class="chip">AGENTS.md · 2,415 token baseline with skill names</span>
       </div>
       <div class="layer">
         <span class="chip round">Tier 1</span>
@@ -64,9 +64,9 @@
       <span class="chip sq">feat/…</span>
       <span class="chip">dev/frontend · dev/backend</span>
       <span class="chip round">prod/* only when you say so</span>
-      <span class="chip">main = phase archive</span>
+      <span class="chip">main follows production</span>
     </div>
-    <p class="hint">Contract between web and API is HTTP, not a shared database. <code>promote.sh</code> dry-runs until a human applies it. Source: ADRs 0001–0003.</p>
+    <p class="hint">Contract between web and API is HTTP, not a shared database. Finished features merge into <code>dev/*</code> automatically; <code>prod/*</code> and <code>main</code> wait for your word. Source: ADRs 0001–0006.</p>
 
     <h2 style="margin-top:40px">Why this saves tokens</h2>
     <div class="grid">
@@ -76,7 +76,7 @@
       </article>
       <article class="card">
         <h3>Do not load every playbook</h3>
-        <p>Fourteen docs in this repo are ~23,600 tokens. The agent opens one. Skills stay as 646 tokens of names until a trigger hits.</p>
+        <p>Fifteen docs in this repo are ~24,700 tokens. The agent opens one. Skills stay as 646 tokens of names until a trigger hits.</p>
       </article>
     </div>
 

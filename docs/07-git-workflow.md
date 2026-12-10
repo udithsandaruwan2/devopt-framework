@@ -35,12 +35,12 @@ Names are set in `framework.conf` (`BRANCH_*`). Do not invent aliases.
 
 1. Cut the feature branch from the matching **dev** track, never from `main` or `prod/*`.
 2. Several commits on the feature branch are expected. One feature per branch.
-3. At feature end: PR into `dev/<track>`. Human reviews. Merge. Test locally on that dev branch.
+3. At feature end, once checks pass: `./scripts/promote.sh <track> dev --apply` (or a PR if review is wanted). Test locally on that dev branch.
 4. **Do not** promote to `prod/<track>` unless the human says "go to production" (or equivalent).
-5. Promote with `./scripts/promote.sh <track> prod` (dry-run) then `--apply` after the words.
-6. After a phase is done, and only then: `./scripts/promote.sh phase --apply` merges both prod tracks into `main`.
+5. Promote with `./scripts/promote.sh <track> prod` (dry-run) then `--apply` after the words. It merges `dev` → `prod` → `main`.
+6. `./scripts/promote.sh phase --apply` re-syncs both prod tracks into `main` (for example after a hotfix).
 7. Never commit directly onto `dev/*`, `prod/*`, or `main`.
-8. Protect all five long-lived branches. Require PRs into `dev/*`. Require human approval into `prod/*` and `main`.
+8. Protect all five long-lived branches. Require PRs into `dev/*` only if you want review there; it blocks the automatic merge push. Require human approval into `prod/*` and `main`.
 
 ```bash
 ./scripts/promote.sh frontend prod          # plan only
@@ -274,7 +274,7 @@ After the hotfix: write a short postmortem, add the regression test, and fix the
 | Commit on a feature branch | allowed when checks pass |
 | Push feature branch | only when asked |
 | Open PR | only when asked |
-| Merge to `dev/<track>` | when asked (PR) |
+| Merge to `dev/<track>` | allowed when checks pass |
 | Promote to `prod/<track>` or `main` | human said so; `promote.sh --apply` |
 | Merge to `main` (trunk model) | human only |
 | Rebase/force-push shared branch | human only |

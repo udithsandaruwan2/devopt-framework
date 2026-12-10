@@ -28,3 +28,5 @@ Or copy `.agents/templates/adr.md`.
 | 0002 | Django default; stack profiles | accepted | 2026-10-30 |
 | 0003 | Context packs as the load allowlist | accepted | 2026-10-30 |
 | 0004 | Graphify code-map token reducer | accepted | 2026-11-10 |
+| 0005 | Automatic dev merge, one-command production | accepted | 2026-12-11 |
+| 0006 | Third-party token tools are opt-in | accepted | 2026-12-11 |
